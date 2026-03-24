@@ -1,0 +1,153 @@
+[
+  {
+    "id": "slash_single",
+    "name": "横斩",
+    "damage_type": "physical",
+    "attribute": "sword",
+    "power": 1.5,
+    "sp_cost": 8,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.8,
+    "status_effects": []
+  },
+  {
+    "id": "flame_strike",
+    "name": "烈焰斩",
+    "damage_type": "elemental",
+    "attribute": "fire",
+    "power": 1.8,
+    "sp_cost": 15,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.9,
+    "status_effects": []
+  },
+  {
+    "id": "defense_down_strike",
+    "name": "破甲斩",
+    "damage_type": "physical",
+    "attribute": "sword",
+    "power": 1.2,
+    "sp_cost": 12,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.8,
+    "status_effects": [
+      {
+        "effect_type": "p_def_down",
+        "value": 0.15,
+        "duration": 3,
+        "target": "target"
+      }
+    ]
+  },
+  {
+    "id": "arrow_rain",
+    "name": "箭雨",
+    "damage_type": "physical",
+    "attribute": "bow",
+    "power": 0.8,
+    "sp_cost": 10,
+    "hit_count": 3,
+    "target_type": "single",
+    "boost_type": "hit_count",
+    "boost_modifier": 1.0,
+    "status_effects": []
+  },
+  {
+    "id": "wind_slash",
+    "name": "风刃",
+    "damage_type": "elemental",
+    "attribute": "wind",
+    "power": 1.6,
+    "sp_cost": 14,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.85,
+    "status_effects": []
+  },
+  {
+    "id": "speed_buff",
+    "name": "疾风步",
+    "damage_type": "physical",
+    "attribute": "bow",
+    "power": 0.0,
+    "sp_cost": 6,
+    "hit_count": 0,
+    "target_type": "single_ally",
+    "boost_type": "power",
+    "boost_modifier": 0.0,
+    "status_effects": [
+      {
+        "effect_type": "speed_up",
+        "value": 0.20,
+        "duration": 3,
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "id": "fire_ball",
+    "name": "火球术",
+    "damage_type": "elemental",
+    "attribute": "fire",
+    "power": 1.7,
+    "sp_cost": 16,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.9,
+    "status_effects": []
+  },
+  {
+    "id": "ice_storm",
+    "name": "冰暴",
+    "damage_type": "elemental",
+    "attribute": "ice",
+    "power": 1.4,
+    "sp_cost": 20,
+    "hit_count": 2,
+    "target_type": "all_enemies",
+    "boost_type": "power",
+    "boost_modifier": 0.85,
+    "status_effects": []
+  },
+  {
+    "id": "lightning_bolt",
+    "name": "雷击",
+    "damage_type": "elemental",
+    "attribute": "lightning",
+    "power": 2.0,
+    "sp_cost": 22,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.95,
+    "status_effects": [
+      {
+        "effect_type": "e_def_down",
+        "value": 0.10,
+        "duration": 2,
+        "target": "target"
+      }
+    ]
+  },
+  {
+    "id": "slime_tackle",
+    "name": "冲撞",
+    "damage_type": "physical",
+    "attribute": "sword",
+    "power": 1.0,
+    "sp_cost": 0,
+    "hit_count": 1,
+    "target_type": "single",
+    "boost_type": "power",
+    "boost_modifier": 0.0,
+    "status_effects": []
+  }
+]

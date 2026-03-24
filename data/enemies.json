@@ -1,0 +1,18 @@
+[
+  {
+    "id": "slime_01",
+    "name": "史莱姆",
+    "max_hp": 8000,
+    "max_sp": 30,
+    "p_atk": 120,
+    "p_def": 80,
+    "e_atk": 90,
+    "e_def": 60,
+    "speed": 60,
+    "weaknesses": ["sword", "fire", "lightning"],
+    "max_shield": 5,
+    "break_duration": 1,
+    "grade": 1,
+    "skill_ids": ["slime_tackle"]
+  }
+]

@@ -1,0 +1,23 @@
+# Godot
+.godot/
+*.import
+export_presets.cfg
+*.translation
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Addons (install via AssetLib)
+addons/gut/
+
+# Build
+*.exe
+*.x86_64
+*.pck

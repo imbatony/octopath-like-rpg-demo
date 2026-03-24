@@ -1,0 +1,20 @@
+{
+  "bp_initial": 1,
+  "bp_max": 5,
+  "bp_regen": 1,
+  "bp_boost_max": 3,
+  "weakness_multiplier": 2.5,
+  "break_damage_multiplier": 2.0,
+  "min_damage_threshold": 10,
+  "random_variance_min": 0.98,
+  "random_variance_max": 1.02,
+  "crit_rate_base": 0.05,
+  "crit_damage_multiplier": 1.25,
+  "back_row_sp_regen_rate": 0.10,
+  "back_row_hp_regen_rate": 0.10,
+  "grade_base_table": { "1": 1.68, "2": 2.0, "3": 2.3 },
+  "attack_attributes": {
+    "weapons": ["sword", "spear", "dagger", "axe", "bow", "staff"],
+    "elements": ["fire", "ice", "lightning", "wind", "light", "dark"]
+  }
+}

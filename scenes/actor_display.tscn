@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c2xm7hq9nf5gl"]
+
+[node name="ActorDisplay" type="Node2D"]
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -60.0
+offset_right = 40.0
+offset_bottom = -40.0
+horizontal_alignment = 1
+text = "Actor"
+
+[node name="HPLabel" type="Label" parent="."]
+offset_left = -40.0
+offset_top = 20.0
+offset_right = 40.0
+offset_bottom = 40.0
+horizontal_alignment = 1
+text = "HP: 0/0"

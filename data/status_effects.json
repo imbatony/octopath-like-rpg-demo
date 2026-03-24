@@ -1,0 +1,14 @@
+{
+  "effect_definitions": {
+    "p_atk_up": { "display_name": "物攻提升", "direction": "buff", "max_value": 0.50 },
+    "p_atk_down": { "display_name": "物攻降低", "direction": "debuff", "max_value": 0.50 },
+    "p_def_up": { "display_name": "物防提升", "direction": "buff", "max_value": 0.50 },
+    "p_def_down": { "display_name": "物防降低", "direction": "debuff", "max_value": 0.50 },
+    "e_atk_up": { "display_name": "属攻提升", "direction": "buff", "max_value": 0.50 },
+    "e_atk_down": { "display_name": "属攻降低", "direction": "debuff", "max_value": 0.50 },
+    "e_def_up": { "display_name": "属防提升", "direction": "buff", "max_value": 0.50 },
+    "e_def_down": { "display_name": "属防降低", "direction": "debuff", "max_value": 0.50 },
+    "speed_up": { "display_name": "速度提升", "direction": "buff", "max_value": 0.50 },
+    "speed_down": { "display_name": "速度降低", "direction": "debuff", "max_value": 0.50 }
+  }
+}

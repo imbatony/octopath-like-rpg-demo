@@ -1,0 +1,47 @@
+[
+  {
+    "id": "warrior_01",
+    "name": "剑士",
+    "max_hp": 800,
+    "max_sp": 60,
+    "p_atk": 180,
+    "p_def": 120,
+    "e_atk": 80,
+    "e_def": 90,
+    "speed": 100,
+    "weapon_type": "sword",
+    "element": "fire",
+    "grade": 1,
+    "skill_ids": ["slash_single", "flame_strike", "defense_down_strike"]
+  },
+  {
+    "id": "hunter_01",
+    "name": "猎人",
+    "max_hp": 600,
+    "max_sp": 80,
+    "p_atk": 160,
+    "p_def": 90,
+    "e_atk": 100,
+    "e_def": 80,
+    "speed": 130,
+    "weapon_type": "bow",
+    "element": "wind",
+    "grade": 1,
+    "skill_ids": ["arrow_rain", "wind_slash", "speed_buff"]
+  },
+  {
+    "id": "scholar_01",
+    "name": "学者",
+    "max_hp": 550,
+    "max_sp": 120,
+    "p_atk": 70,
+    "p_def": 80,
+    "e_atk": 200,
+    "e_def": 110,
+    "speed": 90,
+    "weapon_type": "staff",
+    "element": "lightning",
+    "grade": 1,
+    "skill_ids": ["fire_ball", "ice_storm", "lightning_bolt"]
+  }
+]
