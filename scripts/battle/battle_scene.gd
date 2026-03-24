@@ -118,9 +118,9 @@ func _setup_ui() -> void:
 
 	command_menu = CommandMenu.new()
 	command_menu.name = "CommandMenu"
-	command_menu.setup(data_loader, bp_system)
 	command_menu.visible = false
 	ui_layer.add_child(command_menu)
+	command_menu.setup(data_loader, bp_system)
 
 
 func _connect_signals() -> void:
