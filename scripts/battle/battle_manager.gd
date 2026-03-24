@@ -160,14 +160,13 @@ func _await_player_input() -> void:
 		transition_to(BattleState.EXECUTE_ACTIONS)
 		return
 
-	_request_next_command()
+	# Emit once — UI will show the full command panel for all characters
+	awaiting_player_command.emit(null)
 
 
 func _request_next_command() -> void:
-	for actor in front_row_actors_needing_commands:
-		if not pending_commands.has(actor.id):
-			awaiting_player_command.emit(actor)
-			return
+	# No longer used — commands come in batch via submit_player_command
+	pass
 
 
 func _execute_all_actions_async() -> void:

@@ -11,7 +11,6 @@ var action_queue: ActionQueue
 var battle_ai: BattleAI
 var battle_log: BattleLog
 var command_menu: CommandMenu
-var status_panel: StatusPanel
 var ui_layer: CanvasLayer
 
 var player_party: Array = []
@@ -60,8 +59,6 @@ func _initialize_systems() -> void:
 	battle_ai.name = "BattleAI"
 	add_child(battle_ai)
 
-	# BattleLog will be added to UI layer later in _setup_ui
-
 
 func _load_data() -> void:
 	data_loader.load_characters()
@@ -81,7 +78,6 @@ func _load_data() -> void:
 
 
 func _create_actors() -> void:
-	# Create player characters
 	var char_ids = ["warrior_01", "hunter_01", "scholar_01"]
 	for i in range(char_ids.size()):
 		var char_data = data_loader.get_character_by_id(char_ids[i])
@@ -94,7 +90,6 @@ func _create_actors() -> void:
 		add_child(pc)
 		player_party.append(pc)
 
-	# Create enemies
 	var enemy_data = data_loader.get_enemy_by_id("slime_01")
 	if not enemy_data.is_empty():
 		var enemy = Enemy.new()
@@ -107,73 +102,69 @@ func _create_actors() -> void:
 
 
 func _setup_ui() -> void:
-	# Create UI container
 	ui_layer = CanvasLayer.new()
 	ui_layer.name = "UILayer"
 	add_child(ui_layer)
 
-	# Background
 	var bg = ColorRect.new()
 	bg.color = Color(0.1, 0.1, 0.15, 1.0)
 	bg.anchor_right = 1.0
 	bg.anchor_bottom = 1.0
 	ui_layer.add_child(bg)
 
-	# Status panel (top area)
-	status_panel = StatusPanel.new()
-	status_panel.name = "StatusPanel"
-	status_panel.setup(player_party, enemy_party)
-	ui_layer.add_child(status_panel)
-
-	# Battle log (stdout only, not a UI element)
 	battle_log = BattleLog.new()
 	battle_log.name = "BattleLog"
 	add_child(battle_log)
 
-	# Command menu (left bottom, starts hidden)
 	command_menu = CommandMenu.new()
 	command_menu.name = "CommandMenu"
 	command_menu.setup(data_loader, bp_system)
-	command_menu.player_party = player_party
-	command_menu.enemy_party = enemy_party
 	command_menu.visible = false
 	ui_layer.add_child(command_menu)
 
 
 func _connect_signals() -> void:
 	battle_log.connect_to_damage_calculator(damage_calculator)
-
-	# Damage popup: listen to damage_calculated signal
 	damage_calculator.damage_calculated.connect(_on_damage_for_popup)
-
-	battle_manager.awaiting_player_command.connect(_on_awaiting_command)
-	command_menu.command_submitted.connect(_on_command_submitted)
-
+	command_menu.all_commands_ready.connect(_on_all_commands_ready)
 	battle_manager.battle_ended.connect(_on_battle_ended)
 	battle_manager.turn_started.connect(_on_turn_started)
+	battle_manager.awaiting_player_command.connect(_on_awaiting_commands)
 
 
 func _start_battle() -> void:
 	battle_manager.start_battle(player_party, enemy_party)
 
 
-func _on_awaiting_command(actor) -> void:
-	command_menu.show_for_actor(actor, enemy_party, player_party)
+func _on_awaiting_commands(_actor) -> void:
+	command_menu.begin_command_phase(player_party, enemy_party, battle_manager.turn_number)
 
 
-func _on_command_submitted(actor, command: Dictionary) -> void:
-	battle_manager.submit_player_command(actor, command)
+func _on_all_commands_ready(cmds: Dictionary) -> void:
+	for actor_id in cmds:
+		var cmd = cmds[actor_id]
+		for actor in player_party:
+			if actor is PlayerCharacter and actor.id == actor_id:
+				battle_manager.submit_player_command(actor, cmd)
+				break
 
 
 func _on_battle_ended(result: String) -> void:
 	print("\n[BattleScene] ========= BATTLE RESULT: %s =========" % result.to_upper())
-	if status_panel:
-		status_panel.update_display()
+	var result_label = Label.new()
+	result_label.text = "战斗结果: %s" % ("胜利!" if result == "victory" else "失败...")
+	result_label.anchor_left = 0.3
+	result_label.anchor_top = 0.4
+	result_label.anchor_right = 0.7
+	result_label.anchor_bottom = 0.6
+	result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result_label.add_theme_font_size_override("font_size", 40)
+	result_label.add_theme_color_override("font_color", Color.GOLD if result == "victory" else Color.RED)
+	ui_layer.add_child(result_label)
 
 
 func _on_turn_started(_turn_number: int) -> void:
-	if status_panel:
-		status_panel.update_display()
+	pass
 
 
 func _on_damage_for_popup(log_entry: Dictionary) -> void:
@@ -181,23 +172,21 @@ func _on_damage_for_popup(log_entry: Dictionary) -> void:
 	var target_name = log_entry.get("target", "")
 	var is_crit = log_entry.get("is_critical", false)
 	var is_weakness = log_entry.get("is_weakness", false)
-
-	# Check if this is a max hit (very high buff stacking)
 	var log_data = log_entry.get("log", {})
 	var buff_total = log_data.get("buff_total", 1.0)
 	var is_max_hit = buff_total >= 3.0
 
-	# Find screen position based on target index
-	var popup_x = 800.0
-	var popup_y = 200.0
+	var popup_x = 640.0
+	var popup_y = 300.0
 	for i in range(enemy_party.size()):
 		if enemy_party[i].actor_name == target_name:
-			popup_x = 700.0 + i * 200.0
+			popup_x = 150.0 + i * 100.0
+			popup_y = 250.0 + i * 50.0
 			break
 	for i in range(player_party.size()):
 		if player_party[i].actor_name == target_name:
-			popup_x = 100.0 + i * 200.0
-			popup_y = 400.0
+			popup_x = 600.0 + (i % 4) * 160.0
+			popup_y = 200.0 + (i / 4) * 200.0
 			break
 
 	DamagePopup.create_damage(ui_layer, total, Vector2(popup_x, popup_y), is_weakness, is_crit, is_max_hit)
